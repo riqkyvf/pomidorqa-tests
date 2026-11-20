@@ -107,6 +107,6 @@ CI сохраняет результаты и HTML Allure в **Artifacts** на 
 ## Документация
 
 - [Требования к продукту](requirements.md)
-- [Матрица покрытия и перечень тестов](coverage_matrix.md)
+- [Матрица покрытия со ссылками на тесты](coverage_matrix.md)
 - [Архитектура и подготовка данных](docs/architecture.md)
 - [CI и отчёты](docs/ci.md)
