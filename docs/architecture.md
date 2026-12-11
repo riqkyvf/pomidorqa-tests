@@ -16,6 +16,7 @@
 | `helpers/` | Генерация данных и вычисления без браузерных действий |
 | `config.py` | Адреса, таймауты и часовой пояс по умолчанию |
 | `pytest.ini` и `pyproject.toml` | Настройки pytest и Ruff |
+| [`docs/requirements.md`](requirements.md) и [`docs/coverage_matrix.md`](coverage_matrix.md) | Ожидаемое поведение продукта и его покрытие автотестами |
 
 Данные передаются словарями. Например, `user_factory` возвращает `user`,
 `context`, `page`, а `available_person_factory` — `person`, `slot_id`, `slot_date`,

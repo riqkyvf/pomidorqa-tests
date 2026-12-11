@@ -71,8 +71,6 @@ def registration_user(page):
     try:
         yield user
     finally:
-        # Аккаунт создаёт UI-тест. Удаляем его и при падении проверки после регистрации.
-        # При HTML-валидации сессия не появляется и удалять ещё нечего.
         if any(cookie["name"] == "pomidorqa_session" for cookie in page.context.cookies()):
             with allure.step("Удалить зарегистрированный через UI аккаунт"):
                 response = delete_account(page.context.request)
