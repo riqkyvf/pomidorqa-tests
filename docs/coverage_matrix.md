@@ -179,8 +179,8 @@
 [T23]: ../tests/test_profile_page.py#L167
 [T24]: ../tests/test_profile_page.py#L197
 [T25]: ../tests/test_profile_page.py#L222
-[T26]: ../tests/test_profile_page.py#L256
-[T27]: ../tests/test_profile_page.py#L290
+[T26]: ../tests/test_profile_page.py#L255
+[T27]: ../tests/test_profile_page.py#L289
 [T28]: ../tests/test_register_page.py#L17
 [T29]: ../tests/test_register_page.py#L46
 [T30]: ../tests/test_register_page.py#L69
@@ -188,12 +188,12 @@
 [T32]: ../tests/test_slot_page.py#L43
 [T33]: ../tests/test_slot_page.py#L70
 [T34]: ../tests/test_slot_page.py#L178
-[T35]: ../tests/test_slot_page.py#L203
-[T36]: ../tests/test_slot_page.py#L230
+[T35]: ../tests/test_slot_page.py#L202
+[T36]: ../tests/test_slot_page.py#L229
 [T37]: ../tests/test_catalog_page.py#L113
 [T38]: ../tests/test_booking.py#L155
-[T39]: ../tests/test_slot_page.py#L257
-[T40]: ../tests/test_profile_page.py#L317
+[T39]: ../tests/test_slot_page.py#L256
+[T40]: ../tests/test_profile_page.py#L315
 [T41]: ../tests/test_catalog_page.py#L136
 [T42]: ../tests/test_catalog_page.py#L212
 [T43]: ../tests/test_catalog_page.py#L232
@@ -202,7 +202,7 @@
 [T46]: ../tests/test_auth_session.py#L9
 [T47]: ../tests/test_auth_session.py#L24
 [T48]: ../tests/test_booking.py#L215
-[T49]: ../tests/test_profile_page.py#L371
+[T49]: ../tests/test_profile_page.py#L369
 [T50]: ../tests/test_profile_page.py#L12
 [T51]: ../tests/test_meetings_page.py#L12
 [T52]: ../tests/test_meetings_page.py#L41

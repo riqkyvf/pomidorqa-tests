@@ -184,7 +184,6 @@ def test_slot_calendar_rejects_past_dates(page: Page, logged_in_page, slots_page
         expect(slots_page.slot_cards).to_have_count(0)
 
     with allure.step("Попытаться создать слот на вчера"):
-        # fill() позволяет ввести прошлую дату вручную; HTML-валидация должна её отклонить.
         slots_page.submit_slot(past_date, "12:10")
 
     with allure.step("Проверить HTML-валидацию даты"):

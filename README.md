@@ -60,11 +60,12 @@ py -3.14 -m venv .venv
 
 ```text
 tests/              Сценарии, проверки и шаги Allure
+fixtures/           Фикстуры по разделам, фабрики данных и очистка
 pages/              Локаторы страниц и действия пользователя (Page Objects)
 components/         Общие компоненты интерфейса
 api/                Создание и удаление аккаунтов через Playwright APIRequestContext
 helpers/            Генерация пользователей и работа с датами
-conftest.py         Фикстуры, фабрики данных и очистка
+conftest.py         Контексты браузера и API, подключение модулей фикстур
 config.py           Адреса, таймауты и часовой пояс по умолчанию
 pytest.ini          Настройки pytest и маркер smoke
 pyproject.toml      Настройки Ruff

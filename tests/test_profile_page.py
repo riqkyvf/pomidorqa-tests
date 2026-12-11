@@ -229,7 +229,6 @@ def test_empty_name_cannot_replace_saved_name(
 
     with allure.step("Попытаться сохранить профиль без имени"):
         profile_page.name_input.clear()
-        # HTML-валидация блокирует запрос: save(), ожидающий ответ, здесь не подходит.
         profile_page.save_button.click()
 
     with allure.step("Проверить блокировку обязательного поля"):
@@ -302,7 +301,6 @@ def test_same_skill_cannot_be_added_twice_in_one_type(
 
     with allure.step("Повторно добавить тот же навык и проверить единственную запись"):
         profile_page.add_skill(skill_name, skill_type)
-        # Очистка формы означает, что результат повторной отправки уже применён в UI.
         expect(profile_page.skill_input).to_be_empty()
         expect(skill).to_have_count(1)
 
@@ -378,7 +376,6 @@ def test_empty_skill_is_not_added(page: Page, logged_in_page, profile_page, skil
     with allure.step("Попытаться добавить пустой навык"):
         profile_page.skill_input.clear()
         profile_page.skill_type_select.select_option(value=skill_type)
-        # Пустое обязательное поле блокирует отправку: серверного ответа не ждём.
         profile_page.add_skill_button.click()
 
     with allure.step("Проверить обязательность поля и неизменность списка"):
