@@ -6,7 +6,7 @@ from config import BASE_URL, REQUEST_TIMEOUT_MS
 class MeetingsPage:
     def __init__(self, page: Page):
         self.page = page
-        self.upcoming = page.locator("[data-testid='upcoming-meetings']")
+        self.upcoming = page.get_by_test_id("upcoming-meetings")
         self.cards = self.upcoming.locator("[data-booking-id]")
         self.past = page.locator("section").filter(
             has=page.get_by_role("heading", name="Прошедшие и отменённые", exact=True)

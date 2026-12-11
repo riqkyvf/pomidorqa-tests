@@ -1,6 +1,6 @@
 import allure
 import pytest
-from playwright.sync_api import expect
+from playwright.sync_api import Page, expect
 
 from config import BASE_URL, REQUEST_TIMEOUT_MS
 
@@ -15,7 +15,7 @@ from config import BASE_URL, REQUEST_TIMEOUT_MS
 @allure.feature("Регистрация")
 @allure.title("Регистрация авторизует участника и создаёт профиль ({param_id})")
 def test_registration_logs_user_in_and_creates_profile(
-    page, register_page, registration_user, header, profile_page, password_length
+    page: Page, register_page, registration_user, header, profile_page, password_length
 ):
     with allure.step("Открыть форму регистрации"):
         user = registration_user
@@ -44,7 +44,7 @@ def test_registration_logs_user_in_and_creates_profile(
 @allure.feature("Регистрация")
 @allure.title("Регистрация отклоняет пустое обязательное поле ({field_key})")
 def test_registration_requires_each_field(
-    page, register_page, registration_user, header, field_key, field_name
+    page: Page, register_page, registration_user, header, field_key, field_name
 ):
     with allure.step("Открыть регистрацию с одним незаполненным полем"):
         user = {**registration_user, field_key: ""}
@@ -67,7 +67,7 @@ def test_registration_requires_each_field(
 @allure.feature("Регистрация")
 @allure.title("Регистрация отклоняет пароль из семи символов")
 def test_registration_rejects_seven_character_password(
-    page, register_page, registration_user, header
+    page: Page, register_page, registration_user, header
 ):
     with allure.step("Открыть форму регистрации"):
         user = registration_user
@@ -90,7 +90,7 @@ def test_registration_rejects_seven_character_password(
 @allure.feature("Регистрация")
 @allure.title("Повторная регистрация на занятый email запрещена")
 def test_registration_rejects_existing_email(
-    page, register_page, registration_user, created_account, header
+    page: Page, register_page, registration_user, created_account, header
 ):
     with allure.step("Открыть форму регистрации"):
         register_page.open()
@@ -117,7 +117,7 @@ def test_registration_rejects_existing_email(
 @allure.feature("Регистрация")
 @allure.title("Регистрация блокирует неверный формат email ({param_id})")
 def test_registration_rejects_invalid_email_format(
-    page, register_page, registration_user, header, email
+    page: Page, register_page, registration_user, header, email
 ):
     with allure.step("Открыть форму регистрации"):
         register_page.open()

@@ -1,12 +1,12 @@
 import allure
-from playwright.sync_api import expect
+from playwright.sync_api import Page, expect
 
 from config import BASE_URL
 
 
 @allure.feature("Доступ и сессия")
 @allure.title("Защищённая страница требует входа у гостя ({param_id})")
-def test_anonymous_guest_cannot_open_protected_page(page, protected_page, login_page, header):
+def test_anonymous_guest_cannot_open_protected_page(page: Page, protected_page, login_page, header):
     protected, _, _ = protected_page
     with allure.step("Открыть защищённую страницу без авторизации"):
         protected.open()
@@ -22,7 +22,7 @@ def test_anonymous_guest_cannot_open_protected_page(page, protected_page, login_
 @allure.feature("Доступ и сессия")
 @allure.title("После выхода защищённая страница требует входа ({param_id})")
 def test_protected_page_requires_login_after_logout(
-    page, protected_page, login_page, header, logged_in_page
+    page: Page, protected_page, login_page, header, logged_in_page
 ):
     protected, expected_url, content = protected_page
     with allure.step("Проверить доступ авторизованного участника"):

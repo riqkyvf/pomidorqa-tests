@@ -380,7 +380,8 @@ def mixed_meetings(booked_meeting_factory):
             person.open(prepared["person_id"])
             person.select_slot(prepared["slot_date"], prepared["slot_time"])
             expect(person.booking_slot_id).to_have_value(prepared["slot_id"])
-            assert "Забронировано!" in person.confirm_booking_and_close()
+            success_message = person.confirm_booking_and_close()
+            assert "Забронировано!" in success_message
             meetings.open()
             meeting = meetings.meeting_with(host["user"]["name"])
             expect(meeting).to_have_count(1)

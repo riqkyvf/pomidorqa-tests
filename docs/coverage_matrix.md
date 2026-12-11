@@ -196,12 +196,12 @@
 [T40]: ../tests/test_profile_page.py#L317
 [T41]: ../tests/test_catalog_page.py#L136
 [T42]: ../tests/test_catalog_page.py#L212
-[T43]: ../tests/test_catalog_page.py#L230
+[T43]: ../tests/test_catalog_page.py#L232
 [T44]: ../tests/test_register_page.py#L92
 [T45]: ../tests/test_register_page.py#L119
 [T46]: ../tests/test_auth_session.py#L9
 [T47]: ../tests/test_auth_session.py#L24
-[T48]: ../tests/test_booking.py#L214
+[T48]: ../tests/test_booking.py#L215
 [T49]: ../tests/test_profile_page.py#L371
 [T50]: ../tests/test_profile_page.py#L12
 [T51]: ../tests/test_meetings_page.py#L12

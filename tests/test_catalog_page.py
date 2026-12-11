@@ -189,7 +189,7 @@ def test_skill_updates_are_visible_in_public_profile_and_search(
 
     with allure.step("Проверить удаление в публичном профиле и сохранение других навыков"):
         person.open(person_id)
-        expect(person.get_creator_name(owner["user"]["name"])).to_be_visible()
+        expect(person.creator_heading(owner["user"]["name"])).to_be_visible()
         expect(person.skill_tag(skill_name)).to_have_count(0)
         for initial_name in initial_skills.values():
             expect(person.skill_tag(initial_name)).to_be_visible()
@@ -209,7 +209,9 @@ def test_skill_updates_are_visible_in_public_profile_and_search(
 
 @allure.feature("Каталог участников")
 @allure.title("Поиск неизвестного навыка показывает пустую выдачу")
-def test_catalog_search_without_matches_shows_empty_results(page, catalog_page, catalog_control):
+def test_catalog_search_without_matches_shows_empty_results(
+    page: Page, catalog_page, catalog_control
+):
     with allure.step("Проверить непустой исходный каталог"):
         catalog_page.open()
         expect(catalog_page.card_by_name(catalog_control["user"]["name"])).to_be_visible()
@@ -227,7 +229,9 @@ def test_catalog_search_without_matches_shows_empty_results(page, catalog_page, 
 
 @allure.feature("Каталог участников")
 @allure.title("Очистка поискового запроса возвращает каталог без фильтра")
-def test_clearing_skill_search_restores_unfiltered_catalog(page, catalog_page, searchable_people):
+def test_clearing_skill_search_restores_unfiltered_catalog(
+    page: Page, catalog_page, searchable_people
+):
     with allure.step("Проверить обоих участников в общем каталоге"):
         catalog_page.open()
         matching_card = catalog_page.card_by_name(searchable_people["matching_name"])

@@ -45,7 +45,7 @@ def test_timezone_persists_after_reload(page: Page, profile_page, logged_in_page
 
     with allure.step("Выбрать и сохранить другой часовой пояс"):
         target_timezone = "Asia/Irkutsk"
-        timezone.select_option(value=target_timezone)
+        profile_page.select_timezone(target_timezone)
 
         profile_page.save()
 
@@ -209,7 +209,7 @@ def test_saved_profile_is_visible_to_another_user(user_factory, published_profil
         catalog.open_person(owner_card)
 
         person = PersonPage(viewer["page"])
-        expect(person.get_creator_name(profile_data["name"])).to_have_text(profile_data["name"])
+        expect(person.creator_heading(profile_data["name"])).to_have_text(profile_data["name"])
         expect(person.profile_text(profile_data["bio"])).to_be_visible()
         expect(person.profile_text(profile_data["telegram"])).to_be_visible()
 
@@ -328,7 +328,7 @@ def test_updated_profile_is_visible_to_another_user(user_factory, published_prof
         catalog.open_person(card)
 
         person = PersonPage(viewer["page"])
-        expect(person.get_creator_name(old_data["name"])).to_be_visible()
+        expect(person.creator_heading(old_data["name"])).to_be_visible()
         expect(person.profile_text(old_data["bio"])).to_be_visible()
         expect(person.profile_text(old_data["telegram"])).to_be_visible()
 
@@ -349,10 +349,10 @@ def test_updated_profile_is_visible_to_another_user(user_factory, published_prof
 
     with allure.step("Проверить новые данные и отсутствие старых в публичном профиле"):
         viewer["page"].reload()
-        expect(person.get_creator_name(updated["name"])).to_be_visible()
+        expect(person.creator_heading(updated["name"])).to_be_visible()
         expect(person.profile_text(updated["bio"])).to_be_visible()
         expect(person.profile_text(updated["telegram"])).to_be_visible()
-        expect(person.get_creator_name(old_data["name"])).to_have_count(0)
+        expect(person.creator_heading(old_data["name"])).to_have_count(0)
         expect(person.profile_text(old_data["bio"])).to_have_count(0)
         expect(person.profile_text(old_data["telegram"])).to_have_count(0)
 
@@ -368,7 +368,7 @@ def test_updated_profile_is_visible_to_another_user(user_factory, published_prof
 @pytest.mark.parametrize("skill_type", ["can_help", "want_to_learn"])
 @allure.feature("Навыки")
 @allure.title("Пустой навык не добавляется, существующий сохраняется ({skill_type})")
-def test_empty_skill_is_not_added(page, logged_in_page, profile_page, skill_type):
+def test_empty_skill_is_not_added(page: Page, logged_in_page, profile_page, skill_type):
     with allure.step("Добавить существующий навык для проверки сохранности списка"):
         profile_page.open()
         profile_page.add_skill("Python", skill_type)
@@ -377,7 +377,7 @@ def test_empty_skill_is_not_added(page, logged_in_page, profile_page, skill_type
 
     with allure.step("Попытаться добавить пустой навык"):
         profile_page.skill_input.clear()
-        profile_page.type_skill.select_option(value=skill_type)
+        profile_page.skill_type_select.select_option(value=skill_type)
         # Пустое обязательное поле блокирует отправку: серверного ответа не ждём.
         profile_page.add_skill_button.click()
 

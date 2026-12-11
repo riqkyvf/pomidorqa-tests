@@ -91,7 +91,7 @@ def test_slot_display_uses_owner_timezone_independently_of_browser(
     with allure.step("Изменить и сохранить часовой пояс владельца"):
         profile = ProfilePage(owner["page"])
         profile.open()
-        profile.timezone_list.select_option(value="Asia/Irkutsk")
+        profile.select_timezone("Asia/Irkutsk")
         profile.save()
         owner["page"].reload()
         expect(profile.timezone_list).to_have_value("Asia/Irkutsk")
@@ -119,7 +119,7 @@ def test_new_slot_uses_preselected_profile_timezone(user_factory):
         owner = user_factory("irkutsk-slot-owner", timezone_id="Europe/Moscow")
         profile = ProfilePage(owner["page"])
         profile.open()
-        profile.timezone_list.select_option(value="Asia/Irkutsk")
+        profile.select_timezone("Asia/Irkutsk")
         profile.save()
         owner["page"].reload()
         expect(profile.timezone_list).to_have_value("Asia/Irkutsk")
@@ -151,12 +151,12 @@ def test_new_slot_uses_preselected_profile_timezone(user_factory):
         catalog.open_person(catalog.card_by_name(owner["user"]["name"]))
         person = PersonPage(viewer["page"])
         expect(person.slots_timezone).to_contain_text("Asia/Irkutsk")
-        person.day_button(slot_date).click()
+        person.select_day(slot_date)
         expect(person.slot_button(slot_id)).to_have_text(slot_time)
 
     with allure.step("Вернуть владельцу московский пояс и проверить исходный момент времени"):
         profile.open()
-        profile.timezone_list.select_option(value="Europe/Moscow")
+        profile.select_timezone("Europe/Moscow")
         profile.save()
         owner["page"].reload()
         expect(profile.timezone_list).to_have_value("Europe/Moscow")
@@ -169,7 +169,7 @@ def test_new_slot_uses_preselected_profile_timezone(user_factory):
         viewer["page"].reload()
         expect(person.slots_timezone).to_contain_text("Europe/Moscow")
         expect(person.day_button(slot_date)).to_have_count(0)
-        person.day_button(moscow_day.isoformat()).click()
+        person.select_day(moscow_day.isoformat())
         expect(person.slot_button(slot_id)).to_have_text("19:20")
 
 

@@ -30,7 +30,7 @@ class SlotsPage:
     def slot_ids(self) -> list[str]:
         return self.slot_cards.evaluate_all("cards => cards.map(card => card.dataset.slotId)")
 
-    def slot_by_id(self, slot_id):
+    def slot_by_id(self, slot_id: str):
         return self.page.locator(f'[data-slot-id="{slot_id}"]')
 
     def remove_button_for_slot(self, slot_id: str):

@@ -8,7 +8,6 @@ class RegisterPage:
         self.page = page
         self.name_input = page.get_by_label("Имя", exact=True)
         self.email_input = page.get_by_label("Email", exact=True)
-        # Подпись пароля также включает подсказку «Не короче 8 символов».
         self.password_input = page.get_by_label("Пароль")
         self.error = page.get_by_role("main").get_by_role("alert")
         self.submit_button = page.get_by_role("button", name="Зарегистрироваться", exact=True)

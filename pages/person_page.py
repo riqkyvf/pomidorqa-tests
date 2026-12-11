@@ -26,7 +26,7 @@ class PersonPage:
     def open(self, person_id: str):
         self.page.goto(f"{BASE_URL}/pomidorqa/people/{person_id}")
 
-    def get_creator_name(self, name: str):
+    def creator_heading(self, name: str):
         return self.main.get_by_role("heading", name=name, exact=True)
 
     def skill_tag(self, skill_name: str):
@@ -42,8 +42,11 @@ class PersonPage:
         return self.times.locator(f'button[data-slot-id="{slot_id}"]')
 
     def select_slot(self, slot_date: str, slot_time: str):
-        self.day_button(slot_date).click()
+        self.select_day(slot_date)
         self.select_time(slot_time)
+
+    def select_day(self, slot_date: str):
+        self.day_button(slot_date).click()
 
     def select_time(self, slot_time: str):
         self.times.get_by_role("button", name=slot_time, exact=True).click()

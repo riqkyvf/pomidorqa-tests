@@ -2,7 +2,7 @@ from datetime import date
 
 import allure
 import pytest
-from playwright.sync_api import expect
+from playwright.sync_api import Page, expect
 
 from helpers.dates import format_slot_date
 from pages.person_page import PersonPage
@@ -12,7 +12,7 @@ from pages.slots_page import SlotsPage
 @allure.feature("Публичный профиль")
 @allure.title("Гость видит публичный слот, но для бронирования нужен вход")
 def test_anonymous_guest_sees_public_slot_but_must_log_in_to_book(
-    page, header, catalog_page, catalog_candidate_with_slot
+    page: Page, header, catalog_page, catalog_candidate_with_slot
 ):
     with allure.step("Открыть публичный профиль без авторизации"):
         prepared = catalog_candidate_with_slot
@@ -26,7 +26,7 @@ def test_anonymous_guest_sees_public_slot_but_must_log_in_to_book(
 
     with allure.step("Проверить владельца и свободный слот"):
         person = PersonPage(page)
-        expect(person.get_creator_name(owner["user"]["name"])).to_be_visible()
+        expect(person.creator_heading(owner["user"]["name"])).to_be_visible()
         expect(person.day_button(prepared["slot_date"])).to_be_visible()
         expect(person.slot_button(slot_id)).to_have_text(prepared["slot_time"])
 
@@ -57,7 +57,7 @@ def test_anonymous_guest_sees_public_slot_but_must_log_in_to_book(
 @allure.feature("Публичный профиль")
 @allure.title("Публичный профиль показывает свободный и скрывает занятый слот ({param_id})")
 def test_public_profile_hides_booked_slot_but_shows_free_slot(
-    page, public_profile_with_booked_slot
+    page: Page, public_profile_with_booked_slot
 ):
     with allure.step("Открыть публичный профиль с обоими типами слотов"):
         prepared = public_profile_with_booked_slot
@@ -65,7 +65,7 @@ def test_public_profile_hides_booked_slot_but_shows_free_slot(
         person.open(prepared["person_id"])
 
     with allure.step("Проверить доступность свободного слота"):
-        expect(person.get_creator_name(prepared["host"]["user"]["name"])).to_be_visible()
+        expect(person.creator_heading(prepared["host"]["user"]["name"])).to_be_visible()
         expect(person.day_button(prepared["free_slot_date"])).to_be_visible()
         expect(person.slot_button(prepared["free_slot_id"])).to_have_text(
             prepared["free_slot_time"]

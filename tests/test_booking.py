@@ -67,7 +67,7 @@ def test_guest_books_host_slot_and_both_see_meeting(user_factory):
         catalog_guest.open_person(host_card)
 
         person_page = PersonPage(guest["page"])
-        creator_name = person_page.get_creator_name(host["user"]["name"])
+        creator_name = person_page.creator_heading(host["user"]["name"])
 
         expect(creator_name).to_be_visible()
 
@@ -128,7 +128,7 @@ def test_owner_cannot_book_own_slot(catalog_page, catalog_candidate_with_slot):
     with allure.step("Попытаться забронировать слот в контексте владельца"):
         person = PersonPage(owner["page"])
         person.open(person_id)
-        expect(person.get_creator_name(owner["user"]["name"])).to_be_visible()
+        expect(person.creator_heading(owner["user"]["name"])).to_be_visible()
         person.select_slot(prepared["slot_date"], prepared["slot_time"])
         expect(person.booking_slot_id).to_have_value(prepared["slot_id"])
         person.confirm_booking()
@@ -166,10 +166,10 @@ def test_booking_selected_slot_keeps_other_slots_free(
         person = PersonPage(guest["page"])
 
     with allure.step("Проверить переключение дней и доступные времена"):
-        person.day_button(first_day_slot["date"]).click()
+        person.select_day(first_day_slot["date"])
         expect(person.slot_button(first_day_slot["id"])).to_have_text(first_day_slot["time"])
         expect(person.slot_button(selected["id"])).to_have_count(0)
-        person.day_button(selected["date"]).click()
+        person.select_day(selected["date"])
         expect(person.slot_button(first_day_slot["id"])).to_have_count(0)
         expect(person.slot_button(second_day_early["id"])).to_have_text(second_day_early["time"])
         expect(person.slot_button(selected["id"])).to_have_text(selected["time"])
@@ -179,7 +179,8 @@ def test_booking_selected_slot_keeps_other_slots_free(
         expect(person.booking_slot_id).to_have_value(selected["id"])
         expected_date = format_slot_date(date.fromisoformat(selected["date"]))
         expect(person.booking_dialog).to_contain_text(f", {expected_date}, {selected['time']}")
-        assert "Забронировано!" in person.confirm_booking_and_close()
+        success_message = person.confirm_booking_and_close()
+        assert "Забронировано!" in success_message
 
     with allure.step("Проверить выбранную встречу у гостя"):
         guest_meetings = MeetingsPage(guest["page"])
@@ -233,7 +234,7 @@ def test_dismissing_booking_confirmation_keeps_slot_free(catalog_candidate_with_
 
     with allure.step("Проверить доступность слота после перезагрузки"):
         guest["page"].reload()
-        person.day_button(prepared["slot_date"]).click()
+        person.select_day(prepared["slot_date"])
         expect(person.slot_button(prepared["slot_id"])).to_have_text(prepared["slot_time"])
 
     with allure.step("Проверить свободный слот у ведущего"):

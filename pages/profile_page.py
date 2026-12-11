@@ -9,11 +9,12 @@ class ProfilePage:
         self.name_input = page.get_by_label("Имя")
         self.telegram_input = page.get_by_label("Telegram")
         self.timezone_list = page.get_by_label("Часовой пояс")
+        self.timezone_options = self.timezone_list.get_by_role("option")
         self.about_info_input = page.get_by_label("О себе")
         self.save_button = page.get_by_role("button", name="Сохранить")
         self.skill_input = page.get_by_label("Навык")
         self.skill_tags = page.locator("[data-skill-tag]")
-        self.type_skill = page.locator("select[id='pomidorqa-profile-skill-type']")
+        self.skill_type_select = page.locator("select[id='pomidorqa-profile-skill-type']")
         self.add_skill_button = page.get_by_role("button", name="Добавить")
         self.can_help_skills = page.get_by_test_id("can-help-skills")
         self.want_to_learn_skills = page.locator('[data-skills="want_to_learn"]')
@@ -24,18 +25,17 @@ class ProfilePage:
     def timezone_option(self, value: str):
         return self.timezone_list.locator(f'option[value="{value}"]')
 
-    @property
-    def timezone_options(self):
-        return self.timezone_list.get_by_role("option")
+    def select_timezone(self, timezone: str):
+        self.timezone_list.select_option(value=timezone)
 
-    def fill_text_data(self, name, telegram, about_info):
+    def fill_text_data(self, name: str, telegram: str, about_info: str):
         self.name_input.fill(name)
         self.telegram_input.fill(telegram)
         self.about_info_input.fill(about_info)
 
     def add_skill(self, name: str, skill_type: str):
         self.skill_input.fill(name)
-        self.type_skill.select_option(value=skill_type)
+        self.skill_type_select.select_option(value=skill_type)
 
         with self._expect_form_response():
             self.add_skill_button.click()

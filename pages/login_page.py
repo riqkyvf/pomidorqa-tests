@@ -14,7 +14,7 @@ class LoginPage:
     def open(self):
         self.page.goto(f"{BASE_URL}/pomidorqa/auth/login")
 
-    def login(self, email, password):
+    def login(self, email: str, password: str):
         self.email_input.fill(email)
         self.password_input.fill(password)
         self.submit_button.click()
