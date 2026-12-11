@@ -175,7 +175,7 @@ def test_booking_selected_slot_keeps_other_slots_free(
         expect(person.slot_button(selected["id"])).to_have_text(selected["time"])
 
     with allure.step("Подтвердить бронирование выбранных даты и времени"):
-        person.select_slot(selected["date"], selected["time"])
+        person.select_time(selected["time"])
         expect(person.booking_slot_id).to_have_value(selected["id"])
         expected_date = format_slot_date(date.fromisoformat(selected["date"]))
         expect(person.booking_dialog).to_contain_text(f", {expected_date}, {selected['time']}")

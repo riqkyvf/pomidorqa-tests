@@ -51,19 +51,16 @@ def test_removed_free_slot_stays_absent_after_reload(page: Page, logged_in_page,
 
         slot_id = slots_page.slot_cards.get_attribute("data-slot-id")
         assert slot_id, "У созданного слота отсутствует ID"
-        slot = slots_page.slot_by_id(slot_id)
 
     with allure.step("Удалить конкретный слот и проверить его отсутствие"):
         slots_page.remove_slot(slot_id)
 
-        expect(slot).to_have_count(0)
         expect(slots_page.slot_cards).to_have_count(0)
 
     with allure.step("Перезагрузить страницу и проверить сохранение удаления"):
         page.reload()
 
         expect(slots_page.date_input).to_be_visible()
-        expect(slot).to_have_count(0)
         expect(slots_page.slot_cards).to_have_count(0)
 
 

@@ -43,12 +43,10 @@ class PersonPage:
 
     def select_slot(self, slot_date: str, slot_time: str):
         self.day_button(slot_date).click()
+        self.select_time(slot_time)
 
-        self.times.get_by_role(
-            "button",
-            name=slot_time,
-            exact=True,
-        ).click()
+    def select_time(self, slot_time: str):
+        self.times.get_by_role("button", name=slot_time, exact=True).click()
 
     def confirm_booking(self):
         self.confirm_button.click()

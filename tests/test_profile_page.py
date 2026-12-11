@@ -29,8 +29,9 @@ def test_profile_has_all_required_timezones(profile_page, logged_in_page):
         ]
         expect(profile_page.timezone_options).to_have_count(len(expected_timezones))
         for timezone in expected_timezones:
-            expect(profile_page.timezone_option(timezone)).to_have_count(1)
-            expect(profile_page.timezone_option(timezone)).to_be_enabled()
+            option = profile_page.timezone_option(timezone)
+            expect(option).to_have_count(1)
+            expect(option).to_be_enabled()
 
 
 @allure.feature("Профиль")

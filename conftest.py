@@ -553,7 +553,7 @@ def person_with_multiple_free_slots(available_person_factory):
 
     for slot_date, slot_time in planned[1:]:
         with allure.step(f"Добавить следующий свободный слот участника: {slot_date} {slot_time}"):
-            previous_ids = set(slots.slot_ids())
+            previous_ids = {slot["id"] for slot in created}
             slots.create_slot(slot_date, slot_time)
             expect(slots.slot_cards).to_have_count(len(created) + 1)
             new_ids = set(slots.slot_ids()) - previous_ids
